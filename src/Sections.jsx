@@ -94,7 +94,7 @@ export const About = ({ decor = 1 }) => {
   );
 };
 
-const CLIENTS = ['ERIS', 'PROPHETS', 'MANDINGO', 'CUATRO Y MEDIO', 'LOS DE LA BANCA', 'OUR GOD', 'LORENZO AYALA', 'SOUL REMAINS', 'THE OLVIDADOS', 'A SU VOZ CREADORA', 'OCEAN FLOOR'];
+const CLIENTS = ['ERIS', 'PROPHETS', 'MANDINGO', 'CUATRO Y MEDIO', 'LOS DE LA BANCA', 'OUR GOD', 'ARCENX', 'SOUL REMAINS', 'THE OLVIDADOS', 'A SU VOZ CREADORA', 'OCEAN FLOOR', 'ALTER VÜ', 'NOT NEW', 'ER EDDY'];
 
 export const Clients = () => (
   <section style={{ background: 'var(--gray-0)', padding: 'var(--space-9) 0', borderTop: '1px solid var(--gray-2)' }}>
