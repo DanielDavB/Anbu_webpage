@@ -1,0 +1,138 @@
+/* ============================================================
+   ANBU — Music Production Portfolio
+   Tokens: ETHER Networks base + Purple (#774782) accent + JP decor
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Shippori+Mincho:wght@500;700;800&display=swap');
+
+:root {
+  /* ---- ETHER grayscale ---- */
+  --gray-0:  #0A0A0A;
+  --gray-1:  #111111;
+  --gray-2:  #1A1A1A;
+  --gray-3:  #2A2A2A;
+  --gray-4:  #3D3D3D;
+  --gray-5:  #555555;
+  --gray-6:  #7A7A7A;
+  --gray-7:  #A8A8A8;
+  --gray-8:  #D0D0D0;
+  --gray-9:  #E5E5E5;
+  --gray-10: #F5F5F5;
+  --white:   #FFFFFF;
+  --black:   #000000;
+
+  /* ---- Purple accent (default #774782) — derived via color-mix so a single
+         --purple tweak cascades to every shade ---- */
+  --purple:        #774782;
+  --purple-bright: color-mix(in srgb, var(--purple), #ffffff 28%);   /* hover / highlight */
+  --purple-deep:   color-mix(in srgb, var(--purple), #000000 55%);   /* dark fills */
+  --purple-light:  color-mix(in srgb, var(--purple), #ffffff 45%);   /* decorative */
+  --purple-ink:    color-mix(in srgb, var(--purple), #000000 82%);   /* tinted near-black bg */
+  --purple-muted:  color-mix(in srgb, var(--purple) 14%, transparent);
+  --purple-line:   color-mix(in srgb, var(--purple) 34%, transparent);
+
+  /* ---- Fonts ---- */
+  --font-display:  'Syne', sans-serif;
+  --font-body:     'Outfit', sans-serif;
+  --font-mono:     'Space Mono', monospace;
+  --font-jp:       'Shippori Mincho', 'Syne', serif;
+
+  --weight-light: 300; --weight-regular: 400; --weight-medium: 500;
+  --weight-semibold: 600; --weight-bold: 700; --weight-extrabold: 800;
+
+  /* ---- Type scale ---- */
+  --text-xs: 0.6875rem; --text-sm: 0.8125rem; --text-base: 1rem;
+  --text-md: 1.125rem; --text-lg: 1.25rem; --text-xl: 1.5rem;
+  --text-2xl: 2rem; --text-3xl: 2.75rem; --text-4xl: 3.75rem;
+  --text-5xl: 5rem; --text-6xl: 7rem;
+
+  --tracking-tight: -0.03em; --tracking-wide: 0.06em;
+  --tracking-wider: 0.18em; --tracking-widest: 0.28em;
+
+  /* ---- Spacing 8px grid ---- */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 128px; --space-11: 192px; --space-12: 256px;
+
+  --radius-none: 0px; --radius-xs: 2px; --radius-sm: 4px; --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.25, 0, 0, 1);
+  --dur-fast: 150ms; --dur-base: 240ms;
+
+  --max-width: 1280px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+/* ---- Light theme: invert the grayscale (components consistently use
+       --gray-0 for bg / --gray-10 for text, so flipping the scale flips the page) ---- */
+[data-theme="light"] {
+  --gray-0:  #FFFFFF;
+  --gray-1:  #F7F4F8;
+  --gray-2:  #E7E2EA;
+  --gray-3:  #D2C9D8;
+  --gray-4:  #A89BB0;
+  --gray-5:  #7A6E82;
+  --gray-6:  #5A4F62;
+  --gray-7:  #3D3543;
+  --gray-8:  #241E29;
+  --gray-9:  #15101A;
+  --gray-10: #0A060D;
+  --purple-light: color-mix(in srgb, var(--purple), #000000 14%);
+  --purple-ink:   color-mix(in srgb, var(--purple), #ffffff 88%);
+  --purple-line:  color-mix(in srgb, var(--purple) 26%, transparent);
+}
+
+/* ============================================================
+   Global reset + base — shared by every entry point (site, promo)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  /* long JP hairlines + drifting sakura petals must never force a horizontal scrollbar */
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--gray-0);
+  color: var(--gray-10);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+img, svg { max-width: 100%; }
+
+::selection { background: var(--purple); color: var(--gray-10); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-0); }
+::-webkit-scrollbar-thumb { background: var(--purple-deep); }
+
+input:focus, textarea:focus { border-color: var(--purple) !important; }
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+image-slot { --is-bg: var(--gray-1); --is-fg: var(--gray-5); --is-border: var(--purple-line); }
+
+@keyframes anbuFall {
+  0%   { transform: translateY(-40px) translateX(0); }
+  100% { transform: translateY(108vh) translateX(var(--sway, 40px)); }
+}
+@keyframes anbuSpin { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes anbuRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes anbuMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* 100vh includes the mobile browser's address-bar strip even when it's not
+   actually visible, so a "full height" hero renders taller than the real
+   viewport and looks cut off / forces an extra scroll. 100svh (small
+   viewport height) excludes that strip; the 100vh line above it is the
+   fallback for browsers that don't understand svh. */
+.anbu-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+}
