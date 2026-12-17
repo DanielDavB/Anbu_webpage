@@ -15,6 +15,7 @@ const CATALOG = [
       { type: 'track', id: '1Wbh6MRNZWg4guSy0j2DQp' },
       { type: 'track', id: '2py5oeBW7kYbdwQfIlkN6e' },
       { type: 'track', id: '0V5FtafUD5ECgO2rj1onGX' },
+      { type: 'track', id: '6AaLzdg58lIoSjIm7LbYea' },
     ],
   },
   {
