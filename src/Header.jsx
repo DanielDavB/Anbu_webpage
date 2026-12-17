@@ -2,18 +2,16 @@
 import React from 'react';
 import { LogoMark } from './Logo';
 import { useBP } from './Decor';
+import { useLang, LangSwitch } from './i18n';
 
-const NAV = [
-  ['works', 'OBRAS'],
-  ['services', 'SERVICIOS'],
-  ['about', 'ESTUDIO'],
-  ['booking', 'AGENDA'],
-];
+const NAV_IDS = ['works', 'services', 'about', 'booking'];
 
 export default function Header({ onNav, active }) {
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const { tablet } = useBP();
+  const { t } = useLang();
+  const NAV = NAV_IDS.map((id) => [id, t('nav.' + id)]);
   React.useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', fn); return () => window.removeEventListener('scroll', fn);
@@ -52,6 +50,7 @@ export default function Header({ onNav, active }) {
                 onMouseLeave={(e) => e.currentTarget.style.color = active === id ? 'var(--purple-light)' : 'var(--gray-6)'}
               >{label}</a>
             ))}
+            <LangSwitch />
             <button onClick={() => go('booking')} style={{
               fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600, letterSpacing: '0.14em',
               background: 'var(--purple)', color: 'var(--gray-10)', border: 'none', padding: '11px 20px',
@@ -59,13 +58,13 @@ export default function Header({ onNav, active }) {
             }}
               onMouseEnter={(e) => e.currentTarget.style.background = 'var(--purple-bright)'}
               onMouseLeave={(e) => e.currentTarget.style.background = 'var(--purple)'}
-            >RESERVAR ESTUDIO</button>
+            >{t('nav.cta')}</button>
           </nav>
         )}
 
         {/* Mobile hamburger */}
         {tablet && (
-          <button aria-label="Menú" onClick={() => setOpen(o => !o)} style={{
+          <button aria-label={t('nav.menu')} onClick={() => setOpen(o => !o)} style={{
             width: 44, height: 44, border: '1px solid var(--gray-3)', background: 'transparent',
             display: 'grid', placeItems: 'center', gap: 5, cursor: 'pointer', padding: 0,
           }}>
@@ -89,10 +88,11 @@ export default function Header({ onNav, active }) {
                 }}>{label}</a>
             ))}
           </nav>
+          <LangSwitch style={{ marginTop: 16 }} />
           <button onClick={() => go('booking')} style={{
-            width: '100%', marginTop: 20, fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 600, letterSpacing: '0.14em',
+            width: '100%', marginTop: 12, fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 600, letterSpacing: '0.14em',
             background: 'var(--purple)', color: 'var(--gray-10)', border: 'none', padding: '16px', cursor: 'pointer', textTransform: 'uppercase',
-          }}>RESERVAR ESTUDIO</button>
+          }}>{t('nav.cta')}</button>
         </div>
       )}
     </header>

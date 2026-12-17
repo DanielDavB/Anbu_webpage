@@ -2,9 +2,11 @@
 // vertical kanji rail, drifting sakura, stat strip.
 import { Seigaiha, SakuraField, KanjiColumn, RisingSun, Hanko, useBP } from './Decor';
 import { LogoMark } from './Logo';
+import { useLang } from './i18n';
 
 export default function Hero({ onNav, decor = 1, sakura = true }) {
   const { tablet, mobile } = useBP();
+  const { t } = useLang();
   return (
     <section id="top" className="anbu-hero" style={anbuHero.section}>
       {/* far-bg seigaiha wash */}
@@ -25,27 +27,25 @@ export default function Hero({ onNav, decor = 1, sakura = true }) {
         <div style={{ ...anbuHero.copy, margin: mobile ? '0 auto' : (tablet ? '0' : undefined), order: 1 }}>
           <div style={anbuHero.eyebrow}>
             <span style={anbuHero.dot}></span>
-            ESTUDIO DE PRODUCCIÓN MUSICAL
+            {t('hero.eyebrow')}
           </div>
           <h1 style={anbuHero.headline}>
-            PRODUCCIÓN<br />
-            EN LA <span style={{ color: 'var(--purple-light)' }}>SOMBRA</span>
+            {t('hero.h1a')}<br />
+            {t('hero.h1b')}<span style={{ color: 'var(--purple-light)' }}>{t('hero.h1c')}</span>
           </h1>
           <p style={anbuHero.sub}>
-            En ANBU Studio te ayudamos a darle vida a tu música: aterrizamos
-            tus ideas y les damos un aire fresco, con un sonido propio del
-            primer beat al master final.
+            {t('hero.sub')}
           </p>
           <div style={anbuHero.ctaRow}>
             <button style={anbuHero.ctaPrimary} onClick={() => onNav('works')}
               onMouseEnter={(e) => e.currentTarget.style.background = 'var(--purple-bright)'}
               onMouseLeave={(e) => e.currentTarget.style.background = 'var(--purple)'}>
-              ESCUCHAR EL CATÁLOGO
+              {t('hero.ctaCatalog')}
             </button>
             <button style={anbuHero.ctaSecondary} onClick={() => onNav('booking')}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--purple)'; e.currentTarget.style.color = 'var(--gray-10)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--gray-3)'; e.currentTarget.style.color = 'var(--gray-8)'; }}>
-              AGENDAR SESIÓN →
+              {t('hero.ctaBook')}
             </button>
           </div>
         </div>

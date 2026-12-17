@@ -1,16 +1,20 @@
 // Sections.jsx — Anbu: Services, About/Studio, Clients
 import producers from './assets/anbu-producers.jpeg';
 import { Asanoha, Seigaiha, Hanko, RisingSun, useBP } from './Decor';
+import { useLang } from './i18n';
 
 const SERVICES = [
-  { n: '01', jp: '制作', t: 'PRODUCCIÓN', d: 'Beats, arreglos y composición desde cero. Construimos la identidad sonora de tu track, género a género.', tags: ['Beatmaking', 'Arreglos', 'Topline'] },
-  { n: '02', jp: '混合', t: 'MEZCLA', d: 'Balance, profundidad y espacio. Cada elemento en su lugar — punch en los graves, aire en los agudos.', tags: ['Stereo', 'Vocal Chain', 'Stems'] },
-  { n: '03', jp: '仕上', t: 'MASTERING', d: 'El pulido final, listo para DSP. Volumen competitivo sin sacrificar dinámica ni carácter.', tags: ['Loudness', 'DDP', 'Vinyl-ready'] },
-  { n: '04', jp: '作詞', t: 'GHOSTWRITING', d: 'Servicio de composición a la medida. Letras, melodías y toplines escritas para tu proyecto — tu nombre al frente, el nuestro en la sombra.', tags: ['Letra', 'Topline', 'Melodía'] },
-  { n: '05', jp: '映像', t: 'VIDEOCLIPS', d: 'Grabación de videos musicales de la mano de nuestros partners de Ruta Alterna. Del audio a la imagen, con la misma identidad de tu track.', tags: ['Videoclip', 'Ruta Alterna', 'Dirección'] },
+  { n: '01', jp: '制作' },
+  { n: '02', jp: '混合' },
+  { n: '03', jp: '仕上' },
+  { n: '04', jp: '作詞' },
+  { n: '05', jp: '映像' },
 ];
 
-export const Services = ({ decor = 1 }) => (
+export const Services = ({ decor = 1 }) => {
+  const { t } = useLang();
+  const items = t('services.items');
+  return (
   <section id="services" style={anbuSec.section}>
     {/* asanoha texture strip */}
     <div style={{ position: 'absolute', top: 0, right: 0, width: '32%', height: '100%', opacity: 0.05 * decor, pointerEvents: 'none' }}>
@@ -19,15 +23,15 @@ export const Services = ({ decor = 1 }) => (
     <div style={anbuSec.inner}>
       <div style={anbuSec.head}>
         <div>
-          <div style={anbuSec.eyebrow}><span style={anbuSec.tick}></span>QUÉ HACEMOS</div>
-          <h2 style={anbuSec.title}>SERVICIOS</h2>
+          <div style={anbuSec.eyebrow}><span style={anbuSec.tick}></span>{t('services.eyebrow')}</div>
+          <h2 style={anbuSec.title}>{t('services.title')}</h2>
         </div>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'var(--gray-7)', maxWidth: 360, lineHeight: 1.6, alignSelf: 'flex-end' }}>
-          Cinco disciplinas, un estándar. Trabajamos por proyecto o por horas de estudio.
+          {t('services.lede')}
         </p>
       </div>
       <div style={anbuSec.grid}>
-        {SERVICES.map((s) => (
+        {SERVICES.map((base, i) => { const s = { ...base, ...items[i] }; return (
           <div key={s.n} style={anbuSec.card}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--purple)'; e.currentTarget.style.transform = 'translateY(-4px)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--gray-2)'; e.currentTarget.style.transform = 'none'; }}>
@@ -43,14 +47,16 @@ export const Services = ({ decor = 1 }) => (
               ))}
             </div>
           </div>
-        ))}
+        ); })}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export const About = ({ decor = 1 }) => {
   const { tablet } = useBP();
+  const { t } = useLang();
   return (
   <section id="about" style={{ ...anbuSec.section, background: 'var(--purple-ink)', borderTop: '1px solid var(--gray-2)', position: 'relative', overflow: 'hidden' }}>
     <div style={{ position: 'absolute', inset: 0, opacity: 0.06 * decor }}>
@@ -60,7 +66,7 @@ export const About = ({ decor = 1 }) => {
       <div style={{ display: 'grid', gridTemplateColumns: tablet ? '1fr' : '0.9fr 1.1fr', gap: 'clamp(28px,5vw,80px)', alignItems: 'center' }}>
         <div style={{ position: 'relative', maxWidth: tablet ? 380 : 'none', width: '100%', margin: tablet ? '0 auto' : 0 }}>
           <div style={{ aspectRatio: '4/5', overflow: 'hidden', border: '1px solid var(--purple-line)' }}>
-            <img src={producers} alt="Productores de ANBU" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
+            <img src={producers} alt={t('about.photoAlt')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
           </div>
           <div style={{ position: 'absolute', bottom: -22, right: -10 }}>
             <Hanko text="制作" size={92} color="var(--purple-bright)" />
@@ -70,18 +76,16 @@ export const About = ({ decor = 1 }) => {
           </div>
         </div>
         <div>
-          <div style={{ ...anbuSec.eyebrow, color: 'var(--purple-light)' }}><span style={{ ...anbuSec.tick, background: 'var(--purple-light)' }}></span>EL ESTUDIO</div>
-          <h2 style={{ ...anbuSec.title, marginBottom: 28 }}>SEÑAL,<br />NO RUIDO.</h2>
+          <div style={{ ...anbuSec.eyebrow, color: 'var(--purple-light)' }}><span style={{ ...anbuSec.tick, background: 'var(--purple-light)' }}></span>{t('about.eyebrow')}</div>
+          <h2 style={{ ...anbuSec.title, marginBottom: 28 }}>{t('about.title1')}<br />{t('about.title2')}</h2>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 17, color: 'var(--gray-8)', lineHeight: 1.7, marginBottom: 22, maxWidth: 520 }}>
-            Anbu es un estudio de producción enfocado en una sola cosa: records que se sienten.
-            Trabajamos en la sombra para que el artista brille al frente.
+            {t('about.p1')}
           </p>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--gray-7)', lineHeight: 1.7, marginBottom: 36, maxWidth: 520 }}>
-            Monitoreo de referencia, outboard analógico selecto y una cadena digital afinada.
-            Sin plantillas. Cada proyecto se mezcla para su propia intención.
+            {t('about.p2')}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 24, borderTop: '1px solid var(--purple-line)', paddingTop: 28, maxWidth: 520 }}>
-            {[['ANÁLOGO', 'OUTBOARD'], ['REFERENCE', 'MONITORING'], ['ATMOS', 'READY']].map(([a, b]) => (
+            {t('about.stats').map(([a, b]) => (
               <div key={a}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, color: 'var(--purple-light)', letterSpacing: '0.05em' }}>{a}</div>
                 <div style={{ fontFamily: 'var(--font-body)', fontSize: 11, letterSpacing: '0.14em', color: 'var(--gray-6)', textTransform: 'uppercase', marginTop: 4 }}>{b}</div>
@@ -97,10 +101,12 @@ export const About = ({ decor = 1 }) => {
 
 const CLIENTS = ['ERIS', 'PROPHETS', 'MANDINGO', 'CUATRO Y MEDIO', 'LOS DE LA BANCA', 'OUR GOD', 'ARCENX', 'SOUL REMAINS', 'THE OLVIDADOS', 'A SU VOZ CREADORA', 'OCEAN FLOOR', 'ALTER VÜ', 'NOT NEW', 'ER EDDY', 'NOTHING INSIDE US', 'EMBRACE OF NIHIL'];
 
-export const Clients = () => (
+export const Clients = () => {
+  const { t } = useLang();
+  return (
   <section style={{ background: 'var(--gray-0)', padding: 'var(--space-9) 0', borderTop: '1px solid var(--gray-2)' }}>
     <div style={anbuSec.inner}>
-      <div style={{ ...anbuSec.eyebrow, justifyContent: 'center', marginBottom: 40 }}><span style={anbuSec.tick}></span>ARTISTAS & SELLOS</div>
+      <div style={{ ...anbuSec.eyebrow, justifyContent: 'center', marginBottom: 40 }}><span style={anbuSec.tick}></span>{t('clients.eyebrow')}</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', borderTop: '1px solid var(--gray-2)', borderLeft: '1px solid var(--gray-2)' }}>
         {CLIENTS.map((c) => (
           <div key={c} style={{ borderBottom: '1px solid var(--gray-2)', borderRight: '1px solid var(--gray-2)', padding: '34px 16px', display: 'grid', placeItems: 'center', transition: 'background var(--dur-fast)' }}
@@ -112,7 +118,8 @@ export const Clients = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 const anbuSec = {
   section: { background: 'var(--gray-0)', padding: 'var(--space-10) 0', borderTop: '1px solid var(--gray-2)', position: 'relative', overflow: 'hidden' },

@@ -1,15 +1,16 @@
 // Tracks.jsx — Anbu discography. Real Spotify + YouTube previews, grouped by genre.
 import { KanjiColumn, useBP } from './Decor';
+import { useLang } from './i18n';
 
 // Featured video (their metal/rock work)
-const FEATURED = { type: 'youtube', id: 'YK9bnIkdwV4', label: 'METAL / ROCK · VIDEO OFICIAL' };
+const FEATURED = { type: 'youtube', id: 'YK9bnIkdwV4' };
 
 // Video work by our partners at Ruta Alterna
-const RUTA_ALTERNA = { type: 'youtube', id: 'd8IYghfVLSE', label: 'VIDEOCLIP · RUTA ALTERNA' };
+const RUTA_ALTERNA = { type: 'youtube', id: 'd8IYghfVLSE' };
 
 const CATALOG = [
   {
-    genre: 'METAL / ROCK', kanji: 'メタル', en: 'HEAVY · DRIVEN',
+    key: 'metal', kanji: 'メタル', en: 'HEAVY · DRIVEN',
     items: [
       { type: 'album', id: '4JGElvzwl7lLU5qfREJ1Ec' },
       { type: 'track', id: '1Wbh6MRNZWg4guSy0j2DQp' },
@@ -19,45 +20,45 @@ const CATALOG = [
     ],
   },
   {
-    genre: 'ROCK POP', kanji: 'ロック', en: 'BRIGHT · HOOKS',
+    key: 'rockpop', kanji: 'ロック', en: 'BRIGHT · HOOKS',
     items: [
       { type: 'track', id: '43bD5SVy9Go8s96OzDwqaK' },
     ],
   },
   {
-    genre: 'POP', kanji: 'ポップ', en: 'CATCHY · POLISHED',
+    key: 'pop', kanji: 'ポップ', en: 'CATCHY · POLISHED',
     items: [
       { type: 'track', id: '4F4W896U9E1yIF3SEuAmFC' },
     ],
   },
   {
-    genre: 'NU METAL', kanji: 'ニューメタル', en: 'HEAVY · GROOVE',
+    key: 'numetal', kanji: 'ニューメタル', en: 'HEAVY · GROOVE',
     items: [
       { type: 'track', id: '2OnF7bsjzIiR3MvFCk1bmd' },
       { type: 'track', id: '6A13pRqXT7nG0luOWbF03Z' },
     ],
   },
   {
-    genre: 'HIP HOP', kanji: 'ヒップホップ', en: 'BARS · BOUNCE',
+    key: 'hiphop', kanji: 'ヒップホップ', en: 'BARS · BOUNCE',
     items: [
       { type: 'track', id: '6wRGBHrsJ25R6NszNp36yg' },
       { type: 'track', id: '2gfz5lnpVtFxsnHXiTcKLs' },
     ],
   },
   {
-    genre: 'BALADAS', kanji: 'バラード', en: 'SLOW · EMOTIVE',
+    key: 'ballads', kanji: 'バラード', en: 'SLOW · EMOTIVE',
     items: [
       { type: 'track', id: '1qjHrXTLsWzifeeCUyDcSq' },
     ],
   },
   {
-    genre: 'BACHATA', kanji: 'バチャータ', en: 'TROPICAL · GROOVE',
+    key: 'bachata', kanji: 'バチャータ', en: 'TROPICAL · GROOVE',
     items: [
       { type: 'track', id: '1ss7QA5zEbdKrI0fOHtlqq' },
     ],
   },
   {
-    genre: 'CORRIDOS', kanji: 'コリード', en: 'REGIONAL · RAW',
+    key: 'corridos', kanji: 'コリード', en: 'REGIONAL · RAW',
     items: [
       { type: 'track', id: '4UDi10SKDmujnAVDF0PlTk' },
       { type: 'track', id: '3n4elY4nu5NlCEO3Dd7oVR' },
@@ -101,6 +102,7 @@ function YouTubeEmbed({ id }) {
 export const Works = ({ decor = 1 }) => {
   const { tablet, w } = useBP();
   const compact = w <= 760;
+  const { t } = useLang();
 
   return (
     <section id="works" style={anbuWorks.section}>
@@ -108,9 +110,9 @@ export const Works = ({ decor = 1 }) => {
         {/* header */}
         <div style={anbuWorks.head}>
           <div>
-            <div style={anbuWorks.eyebrow}><span style={anbuWorks.tick}></span>CATÁLOGO SELECCIONADO</div>
-            <h2 style={anbuWorks.title}>OBRAS</h2>
-            <p style={anbuWorks.lede}>Trabajos producidos, mezclados y masterizados por Anbu — del metal al corrido. Dale play.</p>
+            <div style={anbuWorks.eyebrow}><span style={anbuWorks.tick}></span>{t('works.eyebrow')}</div>
+            <h2 style={anbuWorks.title}>{t('works.title')}</h2>
+            <p style={anbuWorks.lede}>{t('works.lede')}</p>
           </div>
           <KanjiColumn text="作品集" size={30} color="var(--purple)" opacity={0.7 * decor} style={{ alignSelf: 'flex-start' }} />
         </div>
@@ -118,8 +120,8 @@ export const Works = ({ decor = 1 }) => {
         {/* FEATURED VIDEO */}
         <div style={anbuWorks.feature}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
-            <div style={anbuWorks.featTag}><span style={anbuWorks.featDot}></span>{FEATURED.label}</div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: 'var(--gray-5)' }}>DESTACADO</span>
+            <div style={anbuWorks.featTag}><span style={anbuWorks.featDot}></span>{t('works.featuredLabel')}</div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: 'var(--gray-5)' }}>{t('works.featured')}</span>
           </div>
           <div style={{ maxWidth: 900, marginInline: 'auto' }}>
             <YouTubeEmbed id={FEATURED.id} />
@@ -129,11 +131,11 @@ export const Works = ({ decor = 1 }) => {
         {/* VIDEOCLIPS — Ruta Alterna */}
         <div style={anbuWorks.feature}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
-            <div style={anbuWorks.featTag}><span style={anbuWorks.featDot}></span>{RUTA_ALTERNA.label}</div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: 'var(--gray-5)' }}>VIDEOS MUSICALES</span>
+            <div style={anbuWorks.featTag}><span style={anbuWorks.featDot}></span>{t('works.raLabel')}</div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: 'var(--gray-5)' }}>{t('works.raTag')}</span>
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: 1.6, color: 'var(--gray-7)', maxWidth: 900, margin: '0 auto 16px' }}>
-            También grabamos tu videoclip gracias a nuestros partners de Ruta Alterna. Un ejemplo de su trabajo:
+            {t('works.raText')}
           </p>
           <div style={{ maxWidth: 900, marginInline: 'auto' }}>
             <YouTubeEmbed id={RUTA_ALTERNA.id} />
@@ -143,15 +145,15 @@ export const Works = ({ decor = 1 }) => {
         {/* GENRE GROUPS */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-8)' }}>
           {CATALOG.map((g) => (
-            <div key={g.genre} style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '210px 1fr', gap: compact ? 'var(--space-4)' : 'var(--space-6)', alignItems: 'start' }}>
+            <div key={g.key} style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '210px 1fr', gap: compact ? 'var(--space-4)' : 'var(--space-6)', alignItems: 'start' }}>
               {/* label rail */}
               <div style={{ ...anbuWorks.rail, position: compact ? 'static' : 'sticky', top: 90, flexDirection: compact ? 'row' : 'column', alignItems: compact ? 'baseline' : 'flex-start', justifyContent: compact ? 'space-between' : 'flex-start', flexWrap: 'wrap', gap: compact ? '8px 16px' : 10 }}>
                 <span style={anbuWorks.railKanji}>{g.kanji}</span>
                 <div style={{ minWidth: 0 }}>
-                  <h3 style={anbuWorks.genreTitle}>{g.genre}</h3>
+                  <h3 style={anbuWorks.genreTitle}>{t('works.genres.' + g.key)}</h3>
                   <div style={anbuWorks.genreEn}>{g.en}</div>
                 </div>
-                <div style={anbuWorks.count}>{String(g.items.length).padStart(2, '0')} {g.items.length === 1 ? 'TEMA' : 'TEMAS'}</div>
+                <div style={anbuWorks.count}>{String(g.items.length).padStart(2, '0')} {g.items.length === 1 ? t('works.track') : t('works.tracks')}</div>
               </div>
               {/* embeds */}
               <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : 'repeat(auto-fill, minmax(300px, 1fr))', gap: 'var(--space-4)' }}>

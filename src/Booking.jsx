@@ -2,11 +2,42 @@
 import React from 'react';
 import { Asanoha, Hanko, useBP } from './Decor';
 import { LogoMark } from './Logo';
+import { useLang } from './i18n';
+
+const WEBHOOK_URL = import.meta.env.VITE_BOOKING_WEBHOOK || 'https://n8n-gj7s.onrender.com/webhook/anbu-booking';
+const TYPE_KEYS = ['prod', 'mix', 'master', 'vocal', 'video'];
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
 export const Booking = ({ decor = 1 }) => {
-  const [sent, setSent] = React.useState(false);
-  const [type, setType] = React.useState('PRODUCCIÓN');
+  const { t, lang } = useLang();
+  const [status, setStatus] = React.useState('idle'); // idle | sending | sent | error | invalid
+  const [type, setType] = React.useState('prod');
+  const [form, setForm] = React.useState({ artist: '', email: '', reference: '', message: '', website: '' });
   const { tablet, mobile } = useBP();
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    if (!form.artist.trim() || !EMAIL_RE.test(form.email.trim()) || !form.message.trim()) { setStatus('invalid'); return; }
+    setStatus('sending');
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: t('booking.types.' + type), artist: form.artist.trim(), email: form.email.trim(),
+          reference: form.reference.trim(), message: form.message.trim(), website: form.website, lang,
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setStatus('sent');
+    } catch (err) {
+      setStatus('error');
+    }
+  };
+
+  const fields = [['artist', t('booking.fArtist'), 'text'], ['email', t('booking.fEmail'), 'email']];
   return (
     <section id="booking" style={anbuBook.section}>
       <div style={{ position: 'absolute', left: 0, bottom: 0, width: '40%', height: '60%', opacity: 0.05 * decor, pointerEvents: 'none' }}>
@@ -14,13 +45,13 @@ export const Booking = ({ decor = 1 }) => {
       </div>
       <div style={{ ...anbuBook.inner, gridTemplateColumns: tablet ? '1fr' : '0.85fr 1.15fr' }}>
         <div>
-          <div style={anbuBook.eyebrow}><span style={anbuBook.tick}></span>AGENDA TU SESIÓN</div>
-          <h2 style={anbuBook.title}>HABLEMOS<br />DEL <span style={{ color: 'var(--purple-light)' }}>RECORD</span>.</h2>
+          <div style={anbuBook.eyebrow}><span style={anbuBook.tick}></span>{t('booking.eyebrow')}</div>
+          <h2 style={anbuBook.title}>{t('booking.title1')}<br />{t('booking.title2')}<span style={{ color: 'var(--purple-light)' }}>{t('booking.title3')}</span>.</h2>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'var(--gray-7)', lineHeight: 1.65, marginBottom: 40, maxWidth: 420 }}>
-            Cuéntanos del proyecto. Respondemos en menos de 24 horas con disponibilidad y presupuesto.
+            {t('booking.lede')}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {[['STUDIO', 'Durango · Remoto'], ['MAIL', 'danieldavilabarrios@gmail.com'], ['IG', '@anbustudiomx']].map(([k, v]) =>
+            {[['STUDIO', t('booking.studio')], ['MAIL', 'danieldavilabarrios@gmail.com'], ['IG', '@anbustudiomx']].map(([k, v]) =>
             <div key={k} style={{ display: 'flex', gap: 18, alignItems: 'baseline' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', color: 'var(--purple-light)', width: 56, flexShrink: 0 }}>{k}</span>
                 <span style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--gray-8)' }}>{v}</span>
@@ -33,49 +64,56 @@ export const Booking = ({ decor = 1 }) => {
         </div>
 
         <div style={anbuBook.card}>
-          {sent ?
-          <div style={{ padding: '60px 0', textAlign: 'center' }}>
+          {status === 'sent' ?
+          <div style={{ padding: '60px 0', textAlign: 'center' }} role="status">
               <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 800, fontSize: 42, color: 'var(--purple-light)', marginBottom: 16 }}>受付完了</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--gray-10)', letterSpacing: '0.1em', marginBottom: 10 }}>SOLICITUD RECIBIDA</div>
-              <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'var(--gray-7)' }}>Te contactamos en menos de 24 horas.</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--gray-10)', letterSpacing: '0.1em', marginBottom: 10 }}>{t('booking.okTitle')}</div>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: 14, color: 'var(--gray-7)' }}>{t('booking.okText')}</div>
             </div> :
 
-          <>
+          <form onSubmit={submit} noValidate>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 18 }}>
-                <label style={anbuBook.label}>TIPO DE PROYECTO</label>
+                <label style={anbuBook.label}>{t('booking.fType')}</label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {['PRODUCCIÓN', 'MEZCLA', 'MASTERING', 'VOCAL'].map((t) =>
-                <button key={t} onClick={() => setType(t)} style={{
+                  {TYPE_KEYS.map((k) =>
+                <button type="button" key={k} onClick={() => setType(k)} style={{
                   fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', padding: '9px 14px', cursor: 'pointer',
                   textTransform: 'uppercase', transition: 'all var(--dur-fast)',
-                  border: '1px solid', borderColor: type === t ? 'var(--purple)' : 'var(--gray-3)',
-                  background: type === t ? 'var(--purple)' : 'transparent', color: type === t ? 'var(--gray-10)' : 'var(--gray-6)'
-                }}>{t}</button>
+                  border: '1px solid', borderColor: type === k ? 'var(--purple)' : 'var(--gray-3)',
+                  background: type === k ? 'var(--purple)' : 'transparent', color: type === k ? 'var(--gray-10)' : 'var(--gray-6)'
+                }}>{t('booking.types.' + k)}</button>
                 )}
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : '1fr 1fr', gap: 14, marginBottom: 14 }}>
-                {['ARTISTA / SELLO', 'EMAIL'].map((p) =>
-              <div key={p} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <label style={anbuBook.label}>{p}</label>
-                    <input style={anbuBook.input} />
+                {fields.map(([k, label, inputType]) =>
+              <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <label style={anbuBook.label}>{label}</label>
+                    <input type={inputType} value={form[k]} onChange={set(k)} maxLength={120} style={anbuBook.input} />
                   </div>
               )}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
-                <label style={anbuBook.label}>LINK DE REFERENCIA (OPCIONAL)</label>
-                <input placeholder="spotify / soundcloud / youtube" style={anbuBook.input} />
+                <label style={anbuBook.label}>{t('booking.fRef')}</label>
+                <input value={form.reference} onChange={set('reference')} maxLength={300} placeholder={t('booking.fRefPh')} style={anbuBook.input} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 22 }}>
-                <label style={anbuBook.label}>CUÉNTANOS DEL PROYECTO</label>
-                <textarea rows={3} style={{ ...anbuBook.input, resize: 'none' }} />
+                <label style={anbuBook.label}>{t('booking.fMsg')}</label>
+                <textarea rows={3} value={form.message} onChange={set('message')} maxLength={3000} style={{ ...anbuBook.input, resize: 'none' }} />
               </div>
-              <button onClick={() => setSent(true)} style={anbuBook.submit}
+              {/* honeypot: hidden from people, bots fill it */}
+              <input type="text" name="website" value={form.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+              {(status === 'invalid' || status === 'error') &&
+              <div role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#e0707a', marginBottom: 14 }}>
+                  {status === 'invalid' ? t('booking.errRequired') : t('booking.errSend')}
+                </div>}
+              <button type="submit" disabled={status === 'sending'} style={{ ...anbuBook.submit, opacity: status === 'sending' ? 0.6 : 1, cursor: status === 'sending' ? 'wait' : 'pointer' }}
             onMouseEnter={(e) => e.currentTarget.style.background = 'var(--purple-bright)'}
             onMouseLeave={(e) => e.currentTarget.style.background = 'var(--purple)'}>
-                ENVIAR SOLICITUD →
+                {status === 'sending' ? t('booking.sending') : t('booking.submit')}
               </button>
-            </>
+            </form>
           }
         </div>
       </div>
@@ -83,7 +121,9 @@ export const Booking = ({ decor = 1 }) => {
 
 };
 
-export const Footer = ({ onNav }) =>
+export const Footer = ({ onNav }) => {
+  const { t } = useLang();
+  return (
 <footer style={{ background: 'var(--gray-0)', borderTop: '1px solid var(--gray-2)', padding: 'var(--space-8) 0 var(--space-6)' }}>
     <div style={{ maxWidth: 'var(--max-width)', margin: '0 auto', padding: '0 var(--gutter)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 32, paddingBottom: 'var(--space-7)', borderBottom: '1px solid var(--gray-2)' }}>
@@ -92,11 +132,11 @@ export const Footer = ({ onNav }) =>
             <LogoMark color="var(--purple)" style={{ width: 34 }} />
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, letterSpacing: '0.04em', color: 'var(--gray-10)' }}>ANBU Studio</span>
           </div>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--gray-6)', lineHeight: 1.6 }}>Estudio de producción musical. Señal, no ruido — desde la sombra.</p>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--gray-6)', lineHeight: 1.6 }}>{t('footer.blurb')}</p>
         </div>
         <div style={{ display: 'flex', gap: 'clamp(32px,6vw,80px)', flexWrap: 'wrap' }}>
-          {[['NAVEGAR', [['OBRAS', 'works'], ['SERVICIOS', 'services'], ['ESTUDIO', 'about'], ['AGENDA', 'booking']]],
-        ['SOCIAL', [['INSTAGRAM', null], ['SPOTIFY', null], ['SOUNDCLOUD', null], ['YOUTUBE', null]]]].map(([h, items]) =>
+          {[[t('footer.navigate'), [[t('nav.works'), 'works'], [t('nav.services'), 'services'], [t('nav.about'), 'about'], [t('nav.booking'), 'booking']]],
+        [t('footer.social'), [['INSTAGRAM', null], ['SPOTIFY', null], ['SOUNDCLOUD', null], ['YOUTUBE', null]]]].map(([h, items]) =>
         <div key={h}>
               <div style={{ fontFamily: 'var(--font-body)', fontSize: 10, fontWeight: 600, letterSpacing: '0.18em', color: 'var(--gray-5)', textTransform: 'uppercase', marginBottom: 16 }}>{h}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
@@ -113,10 +153,11 @@ export const Footer = ({ onNav }) =>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, flexWrap: 'wrap', gap: 12 }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--gray-5)', letterSpacing: '0.06em' }}>© 2026 ANBU STUDIO · 音制作</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--gray-5)', letterSpacing: '0.06em' }}>DISEÑADO EN LA OSCURIDAD</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--gray-5)', letterSpacing: '0.06em' }}>{t('footer.designed')}</span>
       </div>
     </div>
-  </footer>;
+  </footer>);
+};
 
 
 const anbuBook = {
