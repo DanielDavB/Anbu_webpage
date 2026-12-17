@@ -1,4 +1,5 @@
 // Sections.jsx — Anbu: Services, About/Studio, Clients
+import producers from './assets/anbu-producers.jpeg';
 import { Asanoha, Seigaiha, Hanko, RisingSun, useBP } from './Decor';
 
 const SERVICES = [
@@ -59,7 +60,7 @@ export const About = ({ decor = 1 }) => {
       <div style={{ display: 'grid', gridTemplateColumns: tablet ? '1fr' : '0.9fr 1.1fr', gap: 'clamp(28px,5vw,80px)', alignItems: 'center' }}>
         <div style={{ position: 'relative', maxWidth: tablet ? 380 : 'none', width: '100%', margin: tablet ? '0 auto' : 0 }}>
           <div style={{ aspectRatio: '4/5', overflow: 'hidden', border: '1px solid var(--purple-line)' }}>
-            <image-slot id="anbu-studio" style={{ width: '100%', height: '100%' }} shape="rect" placeholder="Foto del estudio / productor"></image-slot>
+            <img src={producers} alt="Productores de ANBU" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }} />
           </div>
           <div style={{ position: 'absolute', bottom: -22, right: -10 }}>
             <Hanko text="制作" size={92} color="var(--purple-bright)" />
