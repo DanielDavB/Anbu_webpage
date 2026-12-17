@@ -4,6 +4,9 @@ import { KanjiColumn, useBP } from './Decor';
 // Featured video (their metal/rock work)
 const FEATURED = { type: 'youtube', id: 'YK9bnIkdwV4', label: 'METAL / ROCK · VIDEO OFICIAL' };
 
+// Video work by our partners at Ruta Alterna
+const RUTA_ALTERNA = { type: 'youtube', id: 'd8IYghfVLSE', label: 'VIDEOCLIP · RUTA ALTERNA' };
+
 const CATALOG = [
   {
     genre: 'METAL / ROCK', kanji: 'メタル', en: 'HEAVY · DRIVEN',
@@ -18,6 +21,26 @@ const CATALOG = [
     genre: 'ROCK POP', kanji: 'ロック', en: 'BRIGHT · HOOKS',
     items: [
       { type: 'track', id: '43bD5SVy9Go8s96OzDwqaK' },
+    ],
+  },
+  {
+    genre: 'POP', kanji: 'ポップ', en: 'CATCHY · POLISHED',
+    items: [
+      { type: 'track', id: '4F4W896U9E1yIF3SEuAmFC' },
+    ],
+  },
+  {
+    genre: 'NU METAL', kanji: 'ニューメタル', en: 'HEAVY · GROOVE',
+    items: [
+      { type: 'track', id: '2OnF7bsjzIiR3MvFCk1bmd' },
+      { type: 'track', id: '6A13pRqXT7nG0luOWbF03Z' },
+    ],
+  },
+  {
+    genre: 'HIP HOP', kanji: 'ヒップホップ', en: 'BARS · BOUNCE',
+    items: [
+      { type: 'track', id: '6wRGBHrsJ25R6NszNp36yg' },
+      { type: 'track', id: '2gfz5lnpVtFxsnHXiTcKLs' },
     ],
   },
   {
@@ -99,6 +122,20 @@ export const Works = ({ decor = 1 }) => {
           </div>
           <div style={{ maxWidth: 900, marginInline: 'auto' }}>
             <YouTubeEmbed id={FEATURED.id} />
+          </div>
+        </div>
+
+        {/* VIDEOCLIPS — Ruta Alterna */}
+        <div style={anbuWorks.feature}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
+            <div style={anbuWorks.featTag}><span style={anbuWorks.featDot}></span>{RUTA_ALTERNA.label}</div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', color: 'var(--gray-5)' }}>VIDEOS MUSICALES</span>
+          </div>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: 1.6, color: 'var(--gray-7)', maxWidth: 900, margin: '0 auto 16px' }}>
+            También grabamos tu videoclip gracias a nuestros partners de Ruta Alterna. Un ejemplo de su trabajo:
+          </p>
+          <div style={{ maxWidth: 900, marginInline: 'auto' }}>
+            <YouTubeEmbed id={RUTA_ALTERNA.id} />
           </div>
         </div>
 

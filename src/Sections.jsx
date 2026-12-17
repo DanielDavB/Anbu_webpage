@@ -6,6 +6,7 @@ const SERVICES = [
   { n: '02', jp: '混合', t: 'MEZCLA', d: 'Balance, profundidad y espacio. Cada elemento en su lugar — punch en los graves, aire en los agudos.', tags: ['Stereo', 'Vocal Chain', 'Stems'] },
   { n: '03', jp: '仕上', t: 'MASTERING', d: 'El pulido final, listo para DSP. Volumen competitivo sin sacrificar dinámica ni carácter.', tags: ['Loudness', 'DDP', 'Vinyl-ready'] },
   { n: '04', jp: '作詞', t: 'GHOSTWRITING', d: 'Servicio de composición a la medida. Letras, melodías y toplines escritas para tu proyecto — tu nombre al frente, el nuestro en la sombra.', tags: ['Letra', 'Topline', 'Melodía'] },
+  { n: '05', jp: '映像', t: 'VIDEOCLIPS', d: 'Grabación de videos musicales de la mano de nuestros partners de Ruta Alterna. Del audio a la imagen, con la misma identidad de tu track.', tags: ['Videoclip', 'Ruta Alterna', 'Dirección'] },
 ];
 
 export const Services = ({ decor = 1 }) => (
@@ -21,7 +22,7 @@ export const Services = ({ decor = 1 }) => (
           <h2 style={anbuSec.title}>SERVICIOS</h2>
         </div>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: 16, color: 'var(--gray-7)', maxWidth: 360, lineHeight: 1.6, alignSelf: 'flex-end' }}>
-          Cuatro disciplinas, un estándar. Trabajamos por proyecto o por horas de estudio.
+          Cinco disciplinas, un estándar. Trabajamos por proyecto o por horas de estudio.
         </p>
       </div>
       <div style={anbuSec.grid}>
